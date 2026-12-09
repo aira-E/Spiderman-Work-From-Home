@@ -86,7 +86,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offse
       <div class="chips"><span>Action</span><span>Comedy</span><span>Superhero</span><span>Parody</span></div>
       <a class="more" href="#summary">Summary &amp; synopsis &#8595;</a>
     </div>
-    <figure class="poster"><img src="poster.webp" width="740" height="1094" alt="Spider-Man: Work From Home poster starring Lenard Agbalo, Laurence Magsino, Aira Estur, Patricia Leonardo, May Gamao, Merry Joy Tiosen and Alexis Agoncillo. Coming soon."></figure>
+    <figure class="poster"><img src="poster.webp" width="832" height="1248" alt="Spider-Man: Work From Home poster starring Lenard Agbalo, Laurence Magsino, Aira Estur, Patricia Leonardo, May Gamao, Merry Joy Tiosen and Alexis Agoncillo. Coming soon."></figure>
   </div>
 </header>
 
@@ -98,7 +98,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offse
 .summary .note{color:#4a5275;font-size:15px;margin-top:10px}
 .summary p.big{font-size:clamp(20px,2.1vw,25px);line-height:1.5;margin:0;font-weight:600;max-width:62ch;border-left:5px solid var(--red);padding-left:clamp(16px,2vw,26px)}
 .syn{position:relative;overflow:hidden;background:var(--bg);border-top:6px solid var(--org);padding:clamp(48px,7vw,88px) max(5vw,16px)}
-.syn .layer{top:auto;bottom:0;height:70%}
+.syn .layer{top:-18%;height:136%}
+.syn-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 92%,transparent) 42%,color-mix(in srgb,var(--bg) 40%,transparent) 68%,transparent 85%)}
+@media(max-width:700px){.syn-scrim{background:color-mix(in srgb,var(--bg) 84%,transparent)}}
 .syn-in{position:relative;z-index:2}
 .syn .lbl{display:inline-block;font:700 13px Inter,sans-serif;color:#1a0f08;background:var(--org);border-radius:999px;padding:4px 12px;margin-bottom:12px}
 .sub-l{color:var(--dim);margin:8px 0 0}
@@ -126,7 +128,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offse
   <p class="big">An action-comedy superhero parody set during a normal daytime work-from-home shift. Trying to survive a strict deadline meeting is already stressful—now imagine having to secretly fight off a swarm of cyber-attack drones targeting your own company HQ, all without getting caught on Zoom… while a mysterious mastermind watches from the shadows.</p>
 </div></section>
 <section class="syn" id="synopsis">
-  <div class="layer" data-speed="0.2" data-local style="opacity:.16"><svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="skyline2"></svg></div>
+  <div class="layer syn-l" data-speed="0.15" data-local style="opacity:.55"><svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="skyline2"></svg></div>
+  <div class="layer syn-l" data-speed="-0.6" data-local><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="synDrones"></svg></div>
+  <div class="layer syn-l" data-speed="0.75" data-local><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="synNear"></svg></div>
+  <div class="syn-scrim" aria-hidden="true"></div>
   <div class="wrap syn-in">
     <h2>Synopsis</h2>
     <div class="tl" id="tl">
@@ -219,7 +224,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offse
   .stars button.on{color:var(--gold)}
   #rateMsg{font-size:14px;color:var(--dim);min-height:1.4em}
   </style>
-  <section class="soon"><p class="kick">Coming soon</p><h2>Premieres at the office show</h2><p>Cameras on, mics muted. One showing, on the big screen.</p>
+  <section class="soon"><p class="kick">Coming soon</p><h2>Premieres at the office show</h2><p>December 11, 2026</p>
   <div><div class="rate"><b>How hyped are you?</b><div class="stars" id="stars" role="group" aria-label="Rate your hype"></div><span id="rateMsg">Tap a star to rate.</span></div></div></section>
 </div></main>
 
@@ -240,6 +245,9 @@ ds+='<path d="M200 520 C 520 380, 820 300, 1060 340" fill="none" stroke="#e2343c
 document.getElementById('drones').innerHTML=ds;
 document.getElementById('nearCity').innerHTML=city(3,840,60,220,'#1a1d44',true,'#ff8a3d')+'<path d="M0 820 H1600 V900 H0 Z" fill="#0d1430"/>';
 const sk=rnd(17);let s2='<rect width="1600" height="600" fill="#1b2350"/>'+city(23,600,120,360,'#2a3360',true,'#ffc94a').replace(/900/g,'600');for(let i=0;i<18;i++)s2+=drone(sk()*1600,60+sk()*200,.8+sk(),.7);document.getElementById('skyline2').innerHTML=s2;
+{const r=rnd(41);let d='';for(let i=0;i<16;i++){d+=drone(900+r()*680,80+r()*740,.8+r()*1.3,.85+r()*.15).replace(/#0d1430/g,'#3a4a8a')}d+='<path d="M1100 840 C 1250 600, 1380 420, 1560 300" fill="none" stroke="#e2343c" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M1112 848 C 1262 608, 1392 428, 1572 308" fill="none" stroke="#3a6bff" stroke-width="3" stroke-linecap="round" opacity=".6"/>';document.getElementById('synDrones').innerHTML=d;
+document.getElementById('synNear').innerHTML='<path d="M0 900 V760 H140 V700 H230 V780 H380 V720 L430 690 L480 720 V900 Z M820 900 V740 H960 V660 H1010 V640 H1060 V660 H1110 V760 H1250 V700 H1400 V780 H1600 V900 Z" fill="#070b1e"/><g fill="#ff8a3d" opacity=".6"><rect x="980" y="690" width="10" height="14"/><rect x="1030" y="700" width="10" height="14"/><rect x="1300" y="730" width="10" height="14"/><rect x="170" y="730" width="10" height="14"/></g><path d="M1060 640 V580 M1056 590 H1064" stroke="#070b1e" stroke-width="5"/><circle cx="1060" cy="578" r="4" fill="#e2343c"/>';}
+
 
 
 let ps='<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:#1c2550"/><stop offset=".55" style="stop-color:#45558a"/><stop offset=".8" style="stop-color:#ffb36b"/></linearGradient></defs><rect width="400" height="600" fill="url(#pg)"/>';
